@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NØVÊ – Exclusive Gifts</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700&display=swap');
+        
+        body { 
+            background: #050505; 
+            color: white; 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-image: radial-gradient(circle at top right, #1e1b4b, transparent), radial-gradient(circle at bottom left, #2e1065, transparent);
+            background-attachment: fixed;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glow-btn {
+            background: linear-gradient(90deg, #7c3aed, #9333ea);
+            transition: 0.4s;
+        }
+        .glow-btn:hover {
+            box-shadow: 0 0 25px rgba(147, 51, 234, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .floating-img { animation: float 6s ease-in-out infinite; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .card-hover { transition: 0.4s; }
+        .card-hover:hover {
+            transform: translateY(-10px);
+            border-color: #a855f7;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+<nav class="fixed w-full top-0 z-50 glass">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <a href="Home.html" class="text-2xl font-bold tracking-[0.2em] uppercase">NØVÊ<span class="text-purple-500">Style</span></a>
+        
+        <ul class="hidden xl:flex items-center gap-6 text-[10px] font-bold uppercase tracking-[0.15em] text-gray-400">
+            <li><a href="Home.html" class="hover:text-white transition">Home</a></li>
+            <li><a href="Men Page.html" class="hover:text-white transition">Men</a></li>
+            <li><a href="Women Page.html" class="hover:text-white transition">Women</a></li>
+            <li><a href="gift.html" class="text-white border-b border-purple-500 pb-1">Gifts</a></li>
+            <li><a href="Custom Page.html" class="hover:text-white transition">Custom</a></li>
+            <li><a href="CustomPersonalize.html" class="hover:text-white transition">Personalize</a></li>
+            <li><a href="Gift Page.html" class="hover:text-white transition">Boxes</a></li>
+            <li><a href="Story Page.html" class="hover:text-white transition">Our Story</a></li>
+            <li>
+                <a href="basket.html" class="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full border border-white/5 transition hover:bg-white/20">
+                    <span class="text-white">Basket</span>
+                    <span id="navCartCount" class="bg-purple-600 text-white text-[9px] px-2 py-0.5 rounded-full">0</span>
+                </a>
+            </li>
+        </ul>
+
+        <button id="menuBtn" class="xl:hidden text-2xl">☰</button>
+    </div>
+</nav>
+
+<section class="min-h-[70vh] flex items-center pt-20">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+        <div data-aos="fade-right">
+            <h1 class="text-6xl font-bold mb-6 leading-tight">Gift <span class="text-purple-500 italic font-light">Happiness.</span></h1>
+            <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+                صناديق هدايا مُختارة بعناية لتناسب أرقى الأذواق. اجعل لحظاتك لا تُنسى مع NØVÊ.
+            </p>
+            <a href="#gifts" class="glow-btn px-10 py-4 rounded-full text-lg font-bold inline-block">اكتشف المجموعة</a>
+        </div>
+        <div class="flex justify-center" data-aos="zoom-in">
+            <img src="./img/1.jpg" class="w-full max-w-md floating-img drop-shadow-[0_20px_50px_rgba(124,58,237,0.3)] rounded-3xl">
+        </div>
+    </div>
+</section>
+
+<section id="gifts" class="py-24 max-w-7xl mx-auto px-6">
+    <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+        <div>
+            <h2 class="text-4xl font-bold">The Gift Collection</h2>
+            <p class="text-gray-500 mt-2">اختياراتنا الفاخرة لهذا الموسم</p>
+        </div>
+        <div class="h-px flex-grow bg-white/10 mx-8 hidden md:block"></div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="glass p-5 rounded-3xl card-hover text-center" data-aos="fade-up">
+            <div class="overflow-hidden rounded-2xl mb-6">
+                <img src="./img/2.jpg" class="w-full h-64 object-cover hover:scale-110 transition duration-500">
+            </div>
+            <h3 class="text-xl font-bold mb-1">Purple Box</h3>
+            <p class="text-purple-400 font-bold mb-4">850 جنيه</p>
+            <button onclick="addToBasket('Purple Box', 850, 'g.jpg')" class="w-full py-3 rounded-xl bg-white/5 hover:bg-purple-600 hover:text-white transition font-semibold border border-white/10">Add to Basket</button>
+        </div>
+
+        <div class="glass p-5 rounded-3xl card-hover text-center" data-aos="fade-up" data-aos-delay="100">
+            <div class="overflow-hidden rounded-2xl mb-6">
+                <img src="./img/pexels-pixabay-264985.jpg" class="w-full h-64 object-cover hover:scale-110 transition duration-500">
+            </div>
+            <h3 class="text-xl font-bold mb-1">Golden Box</h3>
+            <p class="text-purple-400 font-bold mb-4">1200 جنيه</p>
+            <button onclick="addToBasket('Golden Box', 1200, 'go.jpg')" class="w-full py-3 rounded-xl bg-white/5 hover:bg-purple-600 hover:text-white transition font-semibold border border-white/10">Add to Basket</button>
+        </div>
+
+        <div class="glass p-5 rounded-3xl card-hover text-center" data-aos="fade-up" data-aos-delay="200">
+            <div class="overflow-hidden rounded-2xl mb-6">
+                <img src="./img/3.jpg" class="w-full h-64 object-cover hover:scale-110 transition duration-500">
+            </div>
+            <h3 class="text-xl font-bold mb-1">Silver Box</h3>
+            <p class="text-purple-400 font-bold mb-4">950 جنيه</p>
+            <button onclick="addToBasket('Silver Box', 950, 'boc.jpg')" class="w-full py-3 rounded-xl bg-white/5 hover:bg-purple-600 hover:text-white transition font-semibold border border-white/10">Add to Basket</button>
+        </div>
+
+        <div class="glass p-5 rounded-3xl card-hover text-center" data-aos="fade-up" data-aos-delay="300">
+            <div class="overflow-hidden rounded-2xl mb-6">
+                <img src="./img/pexels-pixabay-269887.jpg" class="w-full h-64 object-cover hover:scale-110 transition duration-500">
+            </div>
+            <h3 class="text-xl font-bold mb-1">Pink Box</h3>
+            <p class="text-purple-400 font-bold mb-4">750 جنيه</p>
+            <button onclick="addToBasket('Pink Box', 750, 'bink.jpg')" class="w-full py-3 rounded-xl bg-white/5 hover:bg-purple-600 hover:text-white transition font-semibold border border-white/10">Add to Basket</button>
+        </div>
+    </div>
+</section>
+
+<footer class="py-12 border-t border-white/5 text-center text-gray-600 text-sm tracking-widest uppercase">
+    © 2026 NØVÊ Style – Luxury Gifting Experience
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 1000, once: true });
+
+    // نظام السلة
+    function addToBasket(name, price, image) {
+        const item = { name, price, image, quantity: 1 };
+        let basket = JSON.parse(localStorage.getItem('basket')) || [];
+        
+        // التحقق إذا كان المنتج موجود مسبقاً
+        const existing = basket.find(i => i.name === name);
+        if(existing) {
+            existing.quantity += 1;
+        } else {
+            basket.push(item);
+        }
+
+        localStorage.setItem('basket', JSON.stringify(basket));
+        updateNavCount();
+        
+        // تنبيه بسيط
+        const btn = event.target;
+        const originalText = btn.innerText;
+        btn.innerText = "Added! ✓";
+        btn.classList.add('bg-green-600');
+        setTimeout(() => {
+            btn.innerText = originalText;
+            btn.classList.remove('bg-green-600');
+        }, 1500);
+    }
+
+    function updateNavCount() {
+        const basket = JSON.parse(localStorage.getItem('basket')) || [];
+        document.getElementById('navCartCount').innerText = basket.length;
+    }
+
+    // القائمة للموبايل
+    const menuBtn = document.getElementById("menuBtn");
+    menuBtn.onclick = () => { /* يمكن إضافة منطق إظهار القائمة هنا */ };
+
+    // تحديث العداد عند التحميل
+    updateNavCount();
+</script>
+</body>
+</html>
